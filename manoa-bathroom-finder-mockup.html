@@ -2,6 +2,7 @@
 <html lang="en" class="h-full bg-slate-50">
 <head>
     <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>manoa-bathroom-finder - Real-Time Restroom Tracker</title>
     <!-- Tailwind CSS CDN -->
@@ -1119,9 +1120,9 @@
             if (typeof L === 'undefined') { document.getElementById('leaflet-map').textContent = 'Map unavailable. Connect to the internet and reload.'; return; }
             mapInstance = L.map('leaflet-map').setView([21.2988, -157.8180], 17);
 
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 19,
-                attribution: '&copy; OpenStreetMap contributors | manoa-bathroom-finder'
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | manoa-bathroom-finder'
             }).addTo(mapInstance);
 
             updateMapMarkers();
