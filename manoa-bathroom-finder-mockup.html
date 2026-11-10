@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bathroom Locator - Real-Time Restroom Tracker</title>
+    <title>manoa-bathroom-finder - Real-Time Restroom Tracker</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -54,13 +54,13 @@
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <div class="flex items-center space-x-2 truncate">
                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-white/20 text-white animate-pulse">
-                    <i class="fa-solid fa-bolt mr-1"></i> Live Campus Feed
+                    <i class="fa-solid fa-bolt mr-1"></i> Demo Campus Feed
                 </span>
-                <span class="truncate">Science Hub 2nd Floor just reported <strong class="underline decoration-teal-300">Freshly Sanitized</strong> (5m ago)</span>
+                <span class="truncate">Hamilton Library 3rd Floor just reported <strong class="underline decoration-teal-300">Freshly Sanitized</strong> (5m ago)</span>
             </div>
             <div class="hidden md:flex items-center space-x-4 text-xs text-teal-100">
-                <span><i class="fa-solid fa-shield-halved mr-1"></i> Community Verified Data</span>
-                <span><i class="fa-solid fa-clock-rotate-left mr-1"></i> Updated Continuously</span>
+                <span><i class="fa-solid fa-shield-halved mr-1"></i> UH-listed locations • Demo conditions</span>
+                <span><i class="fa-solid fa-clock-rotate-left mr-1"></i> Demo Data</span>
             </div>
         </div>
     </div>
@@ -77,7 +77,7 @@
                     </div>
                     <div>
                         <div class="flex items-center space-x-1.5">
-                            <span class="font-extrabold text-xl tracking-tight text-slate-900">Loo<span class="text-brand-600">Locator</span></span>
+                            <span class="font-extrabold text-xl tracking-tight text-slate-900">manoa<span class="text-brand-600">-bathroom-finder</span></span>
                             <span class="px-1.5 py-0.5 text-[10px] font-bold bg-brand-100 text-brand-800 rounded uppercase">Campus</span>
                         </div>
                         <p class="text-[11px] text-slate-500 font-medium -mt-1">Real-Time Restroom Intelligence</p>
@@ -108,7 +108,7 @@
                     </button>
 
                     <!-- QUICK REPORT BUTTON -->
-                    <button onclick="openModal('report-modal')" class="hidden sm:inline-flex items-center space-x-1.5 px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-lg shadow-sm shadow-brand-600/30 transition-all">
+                    <button onclick="openReportForRestroom(appState.bathrooms[0].id)" class="hidden sm:inline-flex items-center space-x-1.5 px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-lg shadow-sm shadow-brand-600/30 transition-all">
                         <i class="fa-solid fa-plus-circle"></i>
                         <span>Live Report</span>
                     </button>
@@ -155,17 +155,17 @@
                 <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Campus Sanitation Index
             </span>
             <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-2">
-                Find Clean, Renovated Restrooms Across Campus
+                Find Restrooms Across UH Mānoa
             </h1>
             <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-6">
-                Avoid stinky surprises. Real-time cleanliness ratings, odor alerts, renovation history, and accessibility specs submitted live by students.
+                Avoid stinky surprises. Sample ratings and reports are demo data. Hours, stall counts, renovations and accessibility specifics are unknown.
             </p>
 
             <!-- SEARCH BAR -->
             <div class="relative max-w-2xl mx-auto">
                 <div class="relative flex items-center">
                     <i class="fa-solid fa-magnifying-glass absolute left-4 text-slate-400 text-lg"></i>
-                    <input type="text" id="search-input" onkeyup="handleSearch()" placeholder="Search by building name, floor, or room number (e.g. Science Hub, Rm 204)..." 
+                    <input type="text" id="search-input" onkeyup="handleSearch()" placeholder="Search by building name, floor, or room number (e.g. Hamilton Library, 303A)..." 
                            class="w-full pl-11 pr-24 py-3.5 bg-white text-slate-900 placeholder-slate-400 rounded-xl shadow-lg text-sm sm:text-base focus:outline-none focus:ring-4 focus:ring-brand-500/40">
                     <button onclick="handleSearch()" class="absolute right-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm rounded-lg transition-all">
                         Search
@@ -201,13 +201,14 @@
     <!-- CONTENT BODY CONTAINER -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
+        <p class="text-xs text-slate-500 mb-4">Locations: <a href="https://manoa.hawaii.edu/lgbtq/" target="_blank" rel="noopener">UH Mānoa all-gender restroom directory</a>; building pins: <a href="https://map.hawaii.edu/manoa/" target="_blank" rel="noopener">official campus map</a>. Checked November 9, 2026. Pins identify buildings, not restroom doors or accessible entrances. Current availability is unknown. Ratings, reports and favorites are demo data; changes reset on reload.</p>
         <!-- VIEW SECTION HEADER & CONTROLS -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
             <div>
                 <h2 id="view-title" class="text-xl font-bold text-slate-900 flex items-center space-x-2">
                     <span>Campus Restrooms Directory</span>
                 </h2>
-                <p id="view-subtitle" class="text-xs text-slate-500 mt-0.5">Showing verified location data & student cleanliness reports</p>
+                <p id="view-subtitle" class="text-xs text-slate-500 mt-0.5">UH-listed restroom locations; all condition ratings and reports are demo data</p>
             </div>
             
             <div class="flex items-center space-x-2">
@@ -252,9 +253,9 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-2">
                     <div class="flex items-center space-x-4 text-xs">
                         <span class="font-bold text-slate-700">Map Legend:</span>
-                        <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block mr-1"></span> Fresh / Low Odor</span>
-                        <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block mr-1"></span> Moderate Condition</span>
-                        <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block mr-1"></span> Stinky / High Odor</span>
+                        <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block mr-1"></span> Demo: Fresh / Low Odor</span>
+                        <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block mr-1"></span> Demo: Moderate Condition</span>
+                        <span class="flex items-center"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block mr-1"></span> Demo: Stinky / High Odor</span>
                     </div>
                     <span class="text-xs text-slate-500"><i class="fa-solid fa-hand-pointer mr-1"></i> Click any pin to inspect or report</span>
                 </div>
@@ -310,7 +311,7 @@
     <footer class="bg-white border-t border-slate-200 py-6 text-xs text-slate-500 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center space-x-2">
-                <span class="font-bold text-slate-700">Bathroom Locator Campus</span>
+                <span class="font-bold text-slate-700">manoa-bathroom-finder</span>
                 <span>•</span>
                 <span>Student Sanitation Project</span>
             </div>
@@ -318,7 +319,7 @@
                 All reports attributed via user emails for accountability (e.g. <code>user@campus.edu</code>).
             </div>
             <div>
-                <a href="#" onclick="alert('Bathroom Locator Campus - Open Data Portal'); return false;" class="hover:underline text-brand-600 font-semibold">Campus Facilities API</a>
+                <a href="#" onclick="alert('manoa-bathroom-finder - Open Data Portal'); return false;" class="hover:underline text-brand-600 font-semibold">Campus Facilities API</a>
             </div>
         </div>
     </footer>
@@ -389,7 +390,7 @@
                 <div>
                     <div class="flex items-center justify-between mb-3">
                         <h4 class="font-bold text-slate-900 text-sm flex items-center">
-                            <i class="fa-solid fa-comments mr-2 text-brand-600"></i> Live User Reports & Comments
+                            <i class="fa-solid fa-comments mr-2 text-brand-600"></i> Demo User Reports & Comments
                         </h4>
                         <button id="btn-modal-add-report" class="text-xs bg-brand-600 text-white font-semibold px-3 py-1.5 rounded-lg hover:bg-brand-700">
                             + Submit Report
@@ -596,176 +597,233 @@
     <script>
         // --- APPLICATION STATE & SEED DATA ---
         let appState = {
-            currentUser: { email: 'student@campus.edu', role: 'student' },
-            activeView: 'grid',
-            searchQuery: '',
-            activeFilter: 'all',
-            favorites: [1, 4], // Bathrooms favorited by user
-            
-            // Bathroom Dataset
-            bathrooms: [
-                {
-                    id: 1,
-                    building: "Science & Tech Hub",
-                    floor: "2nd Floor",
-                    room: "Rm 204",
-                    renovatedDate: "Dec 2023",
-                    types: ["men", "women", "unisex", "handicapped"],
-                    stallCount: 6,
-                    favoriteCount: 18,
-                    avgRating: 4.8,
-                    avgCleanliness: 4.9,
-                    avgOdor: 1.2, // 1 to 5 scale (1 = Fresh/Low Odor, 5 = Severe)
-                    statusBadge: { type: "fresh", text: "Freshly Cleaned 15m ago" },
-                    lat: 37.7749,
-                    lng: -122.4194,
-                    reviews: [
-                        { id: 101, userEmail: "alex.t@campus.edu", rating: 5, cleanliness: 5, odor: 1, comment: "Lavender scented spray! Extremely clean and newly renovated stalls.", timestamp: "15m ago" },
-                        { id: 102, userEmail: "m.jordan@university.edu", rating: 4.5, cleanliness: 4.8, odor: 1, comment: "Hands down the best bathroom on campus. Touchless faucets work great.", timestamp: "2h ago" }
-                    ]
-                },
-                {
-                    id: 2,
-                    building: "Main Library",
-                    floor: "Basement Level",
-                    room: "Rm B-12",
-                    renovatedDate: "Oct 2012",
-                    types: ["men", "women", "handicapped"],
-                    stallCount: 10,
-                    favoriteCount: 3,
-                    avgRating: 2.1,
-                    avgCleanliness: 2.0,
-                    avgOdor: 4.4,
-                    statusBadge: { type: "stinky", text: "Stinky Alert reported 45m ago" },
-                    lat: 37.7755,
-                    lng: -122.4180,
-                    reviews: [
-                        { id: 103, userEmail: "d.smith@campus.edu", rating: 2, cleanliness: 2, odor: 5, comment: "Avoid unless urgent! Heavy smell and trash can overflowed.", timestamp: "45m ago" },
-                        { id: 104, userEmail: "s.patel@university.edu", rating: 2.2, cleanliness: 2.0, odor: 4, comment: "Needs custodial visit badly. No paper towels.", timestamp: "3h ago" }
-                    ]
-                },
-                {
-                    id: 3,
-                    building: "Student Union Center",
-                    floor: "1st Floor West Wing",
-                    room: "Rm 110",
-                    renovatedDate: "March 2022",
-                    types: ["men", "women", "unisex", "handicapped"],
-                    stallCount: 8,
-                    favoriteCount: 12,
-                    avgRating: 4.2,
-                    avgCleanliness: 4.1,
-                    avgOdor: 2.0,
-                    statusBadge: { type: "moderate", text: "Cleaned 2 hours ago" },
-                    lat: 37.7740,
-                    lng: -122.4210,
-                    reviews: [
-                        { id: 105, userEmail: "taylor.r@campus.edu", rating: 4.2, cleanliness: 4.0, odor: 2, comment: "High foot traffic but cleaned pretty regularly.", timestamp: "2h ago" }
-                    ]
-                },
-                {
-                    id: 4,
-                    building: "Engineering Hall",
-                    floor: "3rd Floor North",
-                    room: "Rm 308",
-                    renovatedDate: "Aug 2023",
-                    types: ["unisex", "handicapped"],
-                    stallCount: 4,
-                    favoriteCount: 25,
-                    avgRating: 4.9,
-                    avgCleanliness: 5.0,
-                    avgOdor: 1.0,
-                    statusBadge: { type: "fresh", text: "Spotless Condition (Cleaned 1h ago)" },
-                    lat: 37.7760,
-                    lng: -122.4200,
-                    reviews: [
-                        { id: 106, userEmail: "chris.k@campus.edu", rating: 5, cleanliness: 5, odor: 1, comment: "Individual private gender-neutral suites with full door coverage. Super clean!", timestamp: "1h ago" }
-                    ]
-                },
-                {
-                    id: 5,
-                    building: "Arts & Design Center",
-                    floor: "2nd Floor",
-                    room: "Rm 215",
-                    renovatedDate: "Jan 2019",
-                    types: ["men", "women"],
-                    stallCount: 5,
-                    favoriteCount: 6,
-                    avgRating: 3.4,
-                    avgCleanliness: 3.3,
-                    avgOdor: 3.0,
-                    statusBadge: { type: "moderate", text: "Moderate Odor reported" },
-                    lat: 37.7735,
-                    lng: -122.4175,
-                    reviews: [
-                        { id: 107, userEmail: "art.student@campus.edu", rating: 3.5, cleanliness: 3.5, odor: 3, comment: "Decent, but can get smelly during peak studio hours.", timestamp: "4h ago" }
-                    ]
-                },
-                {
-                    id: 6,
-                    building: "Athletic & Recreation Complex",
-                    floor: "1st Floor Gym Area",
-                    room: "Rm 102",
-                    renovatedDate: "June 2024",
-                    types: ["men", "women", "handicapped"],
-                    stallCount: 12,
-                    favoriteCount: 15,
-                    avgRating: 4.6,
-                    avgCleanliness: 4.5,
-                    avgOdor: 1.8,
-                    statusBadge: { type: "fresh", text: "Sanitized 30m ago" },
-                    lat: 37.7730,
-                    lng: -122.4190,
-                    reviews: [
-                        { id: 108, userEmail: "fit.life@university.edu", rating: 4.6, cleanliness: 4.5, odor: 2, comment: "Recently renovated lockers and restrooms. Very spacious.", timestamp: "30m ago" }
-                    ]
-                }
+            "currentUser": {
+                        "email": "student@campus.edu",
+                        "role": "student"
+            },
+            "activeView": "grid",
+            "searchQuery": "",
+            "activeFilter": "all",
+            "favorites": [
+                        1,
+                        4
             ],
-
-            // Admin Queue Database (Pending static edits & new bathroom requests)
-            adminRequests: [
-                {
-                    id: 501,
-                    type: "new_bathroom",
-                    title: "Propose New Restroom: Humanities Center Rm 104",
-                    details: "Building: Humanities Center, 1st Floor, Rm 104. Stalls: 4. Types: Men, Women, Handicapped. Renovated: Feb 2024.",
-                    userEmail: "sam.v@campus.edu",
-                    submittedAt: "2 hours ago",
-                    status: "pending",
-                    rawBathroomData: {
-                        building: "Humanities Center",
-                        floor: "1st Floor",
-                        room: "Rm 104",
-                        renovatedDate: "Feb 2024",
-                        types: ["men", "women", "handicapped"],
-                        stallCount: 4,
-                        lat: 37.7745,
-                        lng: -122.4205
-                    }
-                },
-                {
-                    id: 502,
-                    type: "static_edit",
-                    title: "Static Field Change: Main Library Rm B-12",
-                    details: "Field: Stall Count. Change from 10 to 12 after side partition installation.",
-                    userEmail: "jordan.m@university.edu",
-                    submittedAt: "5 hours ago",
-                    status: "pending",
-                    targetBathroomId: 2,
-                    fieldToEdit: "stallCount",
-                    newValue: 12
-                },
-                {
-                    id: 503,
-                    type: "static_edit",
-                    title: "Static Field Change: Science & Tech Hub Rm 204",
-                    details: "Field: Added Unisex / Gender-Neutral signage tag.",
-                    userEmail: "r.chen@campus.edu",
-                    submittedAt: "1 day ago",
-                    status: "approved"
-                }
+            "bathrooms": [
+                        {
+                                    "id": 1,
+                                    "building": "Hamilton Library",
+                                    "floor": "3rd Floor",
+                                    "room": "Rooms 303A / 303B",
+                                    "renovatedDate": "Unknown",
+                                    "types": [
+                                                "unisex"
+                                    ],
+                                    "stallCount": "Unknown",
+                                    "favoriteCount": 18,
+                                    "avgRating": 4.8,
+                                    "avgCleanliness": 4.9,
+                                    "avgOdor": 1.2,
+                                    "statusBadge": {
+                                                "type": "fresh",
+                                                "text": "Demo: Freshly Cleaned 15m ago"
+                                    },
+                                    "lat": 21.300730438262462,
+                                    "lng": -157.81614614409318,
+                                    "reviews": [
+                                                {
+                                                            "id": 101,
+                                                            "userEmail": "alex.t@campus.edu",
+                                                            "rating": 5,
+                                                            "cleanliness": 5,
+                                                            "odor": 1,
+                                                            "comment": "Lavender scented spray! Extremely clean and newly renovated stalls.",
+                                                            "timestamp": "Demo • 15m ago"
+                                                },
+                                                {
+                                                            "id": 102,
+                                                            "userEmail": "m.jordan@university.edu",
+                                                            "rating": 4.5,
+                                                            "cleanliness": 4.8,
+                                                            "odor": 1,
+                                                            "comment": "Hands down the best bathroom on campus. Touchless faucets work great.",
+                                                            "timestamp": "Demo • 2h ago"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": 2,
+                                    "building": "Holmes Hall",
+                                    "floor": "2nd Floor",
+                                    "room": "Rooms 221 / 271",
+                                    "renovatedDate": "Unknown",
+                                    "types": [
+                                                "unisex"
+                                    ],
+                                    "stallCount": "Unknown",
+                                    "favoriteCount": 3,
+                                    "avgRating": 2.1,
+                                    "avgCleanliness": 2,
+                                    "avgOdor": 4.4,
+                                    "statusBadge": {
+                                                "type": "stinky",
+                                                "text": "Demo: Stinky Alert reported 45m ago"
+                                    },
+                                    "lat": 21.296940969920044,
+                                    "lng": -157.81608553477696,
+                                    "reviews": [
+                                                {
+                                                            "id": 103,
+                                                            "userEmail": "d.smith@campus.edu",
+                                                            "rating": 2,
+                                                            "cleanliness": 2,
+                                                            "odor": 5,
+                                                            "comment": "Avoid unless urgent! Heavy smell and trash can overflowed.",
+                                                            "timestamp": "Demo • 45m ago"
+                                                },
+                                                {
+                                                            "id": 104,
+                                                            "userEmail": "s.patel@university.edu",
+                                                            "rating": 2.2,
+                                                            "cleanliness": 2,
+                                                            "odor": 4,
+                                                            "comment": "Needs custodial visit badly. No paper towels.",
+                                                            "timestamp": "Demo • 3h ago"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": 3,
+                                    "building": "Miller Hall",
+                                    "floor": "1st Floor",
+                                    "room": "Room 104C",
+                                    "renovatedDate": "Unknown",
+                                    "types": [
+                                                "unisex"
+                                    ],
+                                    "stallCount": "Unknown",
+                                    "favoriteCount": 12,
+                                    "avgRating": 4.2,
+                                    "avgCleanliness": 4.1,
+                                    "avgOdor": 2,
+                                    "statusBadge": {
+                                                "type": "moderate",
+                                                "text": "Demo: Cleaned 2 hours ago"
+                                    },
+                                    "lat": 21.299381596375085,
+                                    "lng": -157.8181706923562,
+                                    "reviews": [
+                                                {
+                                                            "id": 105,
+                                                            "userEmail": "taylor.r@campus.edu",
+                                                            "rating": 4.2,
+                                                            "cleanliness": 4,
+                                                            "odor": 2,
+                                                            "comment": "High foot traffic but cleaned pretty regularly.",
+                                                            "timestamp": "Demo • 2h ago"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": 4,
+                                    "building": "Architecture Building",
+                                    "floor": "3rd Floor",
+                                    "room": "Room 315",
+                                    "renovatedDate": "Unknown",
+                                    "types": [
+                                                "unisex"
+                                    ],
+                                    "stallCount": "Unknown",
+                                    "favoriteCount": 25,
+                                    "avgRating": 4.9,
+                                    "avgCleanliness": 5,
+                                    "avgOdor": 1,
+                                    "statusBadge": {
+                                                "type": "fresh",
+                                                "text": "Demo: Spotless Condition (Cleaned 1h ago)"
+                                    },
+                                    "lat": 21.299822733270602,
+                                    "lng": -157.82068935577732,
+                                    "reviews": [
+                                                {
+                                                            "id": 106,
+                                                            "userEmail": "chris.k@campus.edu",
+                                                            "rating": 5,
+                                                            "cleanliness": 5,
+                                                            "odor": 1,
+                                                            "comment": "Individual private gender-neutral suites with full door coverage. Super clean!",
+                                                            "timestamp": "Demo • 1h ago"
+                                                }
+                                    ]
+                        },
+                        {
+                                    "id": 5,
+                                    "building": "POST Building",
+                                    "floor": "5th Floor",
+                                    "room": "Room 539",
+                                    "renovatedDate": "Unknown",
+                                    "types": [
+                                                "unisex"
+                                    ],
+                                    "stallCount": "Unknown",
+                                    "favoriteCount": 6,
+                                    "avgRating": 3.4,
+                                    "avgCleanliness": 3.3,
+                                    "avgOdor": 3,
+                                    "statusBadge": {
+                                                "type": "moderate",
+                                                "text": "Demo: Moderate Odor reported"
+                                    },
+                                    "lat": 21.29746840866076,
+                                    "lng": -157.81631861525352,
+                                    "reviews": [
+                                                {
+                                                            "id": 107,
+                                                            "userEmail": "art.student@campus.edu",
+                                                            "rating": 3.5,
+                                                            "cleanliness": 3.5,
+                                                            "odor": 3,
+                                                            "comment": "Decent, but can get smelly during peak studio hours.",
+                                                            "timestamp": "Demo • 4h ago"
+                                                }
+                                    ]
+                        }
+            ],
+            "adminRequests": [
+                        {
+                                    "id": 501,
+                                    "type": "static_edit",
+                                    "title": "Demo field change: POST Building — Room 539",
+                                    "details": "Demo proposal only: renovation date is unknown.",
+                                    "userEmail": "sam.v@campus.edu",
+                                    "submittedAt": "Demo • 2 hours ago",
+                                    "status": "pending",
+                                    "targetBathroomId": 5,
+                                    "fieldToEdit": "renovatedDate",
+                                    "newValue": "Unknown"
+                        },
+                        {
+                                    "id": 502,
+                                    "type": "static_edit",
+                                    "title": "Demo field change: Holmes Hall — Rooms 221 / 271",
+                                    "details": "Demo proposal: stall count of 12. Actual count is unknown.",
+                                    "userEmail": "jordan.m@university.edu",
+                                    "submittedAt": "Demo • 5 hours ago",
+                                    "status": "pending",
+                                    "targetBathroomId": 2,
+                                    "fieldToEdit": "stallCount",
+                                    "newValue": 12
+                        },
+                        {
+                                    "id": 503,
+                                    "type": "static_edit",
+                                    "title": "Demo field change: Hamilton Library — Rooms 303A / 303B",
+                                    "details": "All-gender location listed by UH Mānoa; this queue entry is a demo.",
+                                    "userEmail": "r.chen@campus.edu",
+                                    "submittedAt": "Demo • 1 day ago",
+                                    "status": "approved"
+                        }
             ]
-        };
+};
 
         let mapInstance = null;
         let mapMarkers = [];
@@ -825,10 +883,10 @@
             
             if (viewName === 'grid') {
                 titleEl.innerHTML = `<span>Campus Restrooms Directory</span>`;
-                subTitleEl.innerText = "Showing verified location data & student cleanliness reports";
+                subTitleEl.innerText = "UH-listed restroom locations; all condition ratings and reports are demo data";
             } else if (viewName === 'map') {
                 titleEl.innerHTML = `<span>Interactive Campus Map</span>`;
-                subTitleEl.innerText = "Visual geographic heatmap of restroom cleanliness across campus buildings";
+                subTitleEl.innerText = "UH Mānoa building pins; condition colors are demo data, not verified cleanliness";
                 if (mapInstance) {
                     setTimeout(() => { mapInstance.invalidateSize(); }, 200);
                 }
@@ -985,7 +1043,7 @@
                             <!-- RATINGS BREAKDOWN -->
                             <div class="space-y-2 mt-4">
                                 <div class="flex items-center justify-between text-xs">
-                                    <span class="font-semibold text-slate-600">Overall Rating</span>
+                                    <span class="font-semibold text-slate-600">Overall Rating (Demo)</span>
                                     <span class="font-extrabold text-amber-500 flex items-center">
                                         <i class="fa-solid fa-star text-amber-400 mr-1"></i> ${b.avgRating.toFixed(1)} / 5.0
                                     </span>
@@ -993,7 +1051,7 @@
 
                                 <div class="space-y-1">
                                     <div class="flex justify-between text-[11px] text-slate-500">
-                                        <span>Cleanliness</span>
+                                        <span>Cleanliness (Demo)</span>
                                         <span class="font-bold text-slate-700">${b.avgCleanliness.toFixed(1)} / 5</span>
                                     </div>
                                     <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
@@ -1002,7 +1060,7 @@
                                 </div>
 
                                 <div class="flex items-center justify-between text-xs pt-1">
-                                    <span class="text-slate-500">Odor Score:</span>
+                                    <span class="text-slate-500">Odor Score (Demo):</span>
                                     <span class="font-bold ${odorColorClass}">${odorText}</span>
                                 </div>
                             </div>
@@ -1057,12 +1115,13 @@
 
         // --- LEAFLET INTERACTIVE MAP ---
         function initLeafletMap() {
-            // Centered on mock campus map coordinates
-            mapInstance = L.map('leaflet-map').setView([37.7745, -122.4190], 16);
+            // UH Mānoa building points, not restroom doors or accessible entrances
+            if (typeof L === 'undefined') { document.getElementById('leaflet-map').textContent = 'Map unavailable. Connect to the internet and reload.'; return; }
+            mapInstance = L.map('leaflet-map').setView([21.2988, -157.8180], 17);
 
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 19,
-                attribution: '&copy; OpenStreetMap contributors | Bathroom Locator'
+                attribution: '&copy; OpenStreetMap contributors | manoa-bathroom-finder'
             }).addTo(mapInstance);
 
             updateMapMarkers();
@@ -1075,7 +1134,7 @@
             mapMarkers.forEach(m => mapInstance.removeLayer(m));
             mapMarkers = [];
 
-            const filteredList = getFilteredBathrooms();
+            const filteredList = getFilteredBathrooms().filter(b => Number.isFinite(b.lat) && Number.isFinite(b.lng));
 
             filteredList.forEach(b => {
                 let markerColor = '#10b981'; // Fresh Green
@@ -1254,9 +1313,9 @@
 
                 // Update Status Badge dynamically based on recent report
                 if (odor >= 4 || cleanliness <= 2) {
-                    restroom.statusBadge = { type: 'stinky', text: `Odor Alert reported just now` };
+                    restroom.statusBadge = { type: 'stinky', text: `Demo: Odor Alert reported just now` };
                 } else {
-                    restroom.statusBadge = { type: 'fresh', text: `Freshly Cleaned just now` };
+                    restroom.statusBadge = { type: 'fresh', text: `Demo: Positive condition report just now` };
                 }
 
                 showToast(`Live report submitted by ${userEmail}!`, 'emerald');
@@ -1297,8 +1356,8 @@
                     renovatedDate: renovated,
                     types: types,
                     stallCount: stalls,
-                    lat: 37.7742 + (Math.random() * 0.003 - 0.0015),
-                    lng: -122.4190 + (Math.random() * 0.003 - 0.0015)
+                    lat: null,
+                    lng: null
                 }
             };
 
@@ -1414,17 +1473,17 @@
                 if (req.type === 'new_bathroom' && req.rawBathroomData) {
                     const newB = {
                         id: Date.now(),
-                        building: req.rawBathroomData.building,
+                        building: "Demo proposal: " + req.rawBathroomData.building,
                         floor: req.rawBathroomData.floor,
                         room: req.rawBathroomData.room,
-                        renovatedDate: req.rawBathroomData.renovatedDate,
+                        renovatedDate: "Demo: " + req.rawBathroomData.renovatedDate,
                         types: req.rawBathroomData.types,
-                        stallCount: req.rawBathroomData.stallCount,
+                        stallCount: "Demo: " + req.rawBathroomData.stallCount,
                         favoriteCount: 0,
                         avgRating: 5.0,
                         avgCleanliness: 5.0,
                         avgOdor: 1.0,
-                        statusBadge: { type: "fresh", text: "Newly Verified" },
+                        statusBadge: { type: "fresh", text: "Demo approval — location unverified" },
                         lat: req.rawBathroomData.lat,
                         lng: req.rawBathroomData.lng,
                         reviews: [
@@ -1436,10 +1495,10 @@
                 } else if (req.type === 'static_edit' && req.targetBathroomId) {
                     const b = appState.bathrooms.find(x => x.id === req.targetBathroomId);
                     if (b) {
-                        if (req.fieldToEdit === 'stallCount' && !isNaN(parseInt(req.newValue))) {
-                            b.stallCount = parseInt(req.newValue);
+                        if (['stallCount', 'Stall Count'].includes(req.fieldToEdit) && !isNaN(parseInt(req.newValue))) {
+                            b.stallCount = 'Demo: ' + parseInt(req.newValue);
                         } else {
-                            b.renovatedDate = req.newValue.slice(0, 20);
+                            b.renovatedDate = 'Demo: ' + req.newValue.slice(0, 20);
                         }
                     }
                     showToast(`Approved static edit request!`, "emerald");
